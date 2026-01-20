@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdulslam Abdullah - CV</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* # Navigation bar container */
+        .navbar {
+            background-color: #1a1a1a;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(255, 115, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* # Navigation menu list */
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            list-style: none;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* # Individual navigation menu items */
+        .nav-menu li {
+            position: relative;
+        }
+
+        /* # Navigation links styling */
+        .nav-menu a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        /* # Hover effect for navigation links */
+        .nav-menu a:hover {
+            background-color: #ff7300;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 115, 0, 0.5);
+        }
+
+        /* # Active navigation link styling */
+        .nav-menu a.active {
+            background-color: #ff7300;
+        }
+
+        /* # Main container for page content */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        /* # Hero section containing profile photo and description */
+        .hero-section {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        /* # Left side container for photo and name */
+        .profile-container {
+            flex-shrink: 0;
+            text-align: center;
+        }
+
+        /* # Frame around profile photo */
+        .profile-frame {
+            border: 5px solid #ff7300;
+            border-radius: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            box-shadow: 0 10px 40px rgba(255, 115, 0, 0.4);
+            display: inline-block;
+        }
+
+        /* # Profile photo styling */
+        .profile-photo {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 15px;
+            display: block;
+            width: 100%;
+        }
+
+        /* # Name text below photo */
+        .profile-name {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ff7300;
+            margin-top: 20px;
+            text-shadow: 0 2px 10px rgba(255, 115, 0, 0.5);
+        }
+
+        /* # Description container on the right side */
+        .description-container {
+            flex: 1;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid #ff7300;
+            box-shadow: 0 10px 40px rgba(255, 115, 0, 0.2);
+        }
+
+        /* # Description text styling */
+        .description-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #e0e0e0;
+            text-align: justify;
+        }
+
+        /* # Highlight effect for important words */
+        .highlight {
+            color: #ff7300;
+            font-weight: 600;
+        }
+
+        /* # Responsive design for tablets */
+        @media (max-width: 968px) {
+            .hero-section {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .nav-menu {
+                gap: 30px;
+            }
+
+            .nav-menu a {
+                font-size: 16px;
+                padding: 8px 15px;
+            }
+
+            .profile-photo {
+                width: 250px;
+                height: 250px;
+            }
+
+            .profile-name {
+                font-size: 28px;
+            }
+
+            .description-text {
+                font-size: 16px;
+            }
+        }
+
+        /* # Responsive design for mobile phones */
+        @media (max-width: 640px) {
+            .nav-menu {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-menu a {
+                font-size: 14px;
+                padding: 6px 12px;
+            }
+
+            .profile-photo {
+                width: 200px;
+                height: 200px;
+            }
+
+            .profile-name {
+                font-size: 24px;
+            }
+
+            .description-container {
+                padding: 25px;
+            }
+
+            .description-text {
+                font-size: 15px;
+            }
+        }
+
+        /* # Decorative orange glow effect */
+        .glow-effect {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 115, 0, 0.3) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        /* # Pulse animation for glow effect */
+        @keyframes pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 0.8;
+            }
+        }
+
+        /* # Works section container */
+        .works-section {
+            margin-top: 80px;
+            padding-top: 40px;
+        }
+
+        /* # Section title styling */
+        .section-title {
+            font-size: 42px;
+            font-weight: 700;
+            color: #ff7300;
+            text-align: center;
+            margin-bottom: 50px;
+            text-shadow: 0 2px 20px rgba(255, 115, 0, 0.5);
+            position: relative;
+        }
+
+        /* # Decorative line under section title */
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #ff7300, transparent);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* # Container for all project cards */
+        .works-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        /* # Individual project card */
+        .project-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid #333;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* # Hover effect for project card */
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff7300;
+            box-shadow: 0 20px 50px rgba(255, 115, 0, 0.4);
+        }
+
+        /* # Project image container */
+        .project-image-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        /* # Project image styling */
+        .project-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        /* # Image zoom effect on hover */
+        .project-card:hover .project-image {
+            transform: scale(1.1);
+        }
+
+        /* # Overlay that appears on hover */
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 115, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        /* # Show overlay on hover */
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        /* # "View Project" text in overlay */
+        .view-project {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* # Project content container */
+        .project-content {
+            padding: 30px;
+        }
+
+        /* # Project title */
+        .project-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #ff7300;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        /* # Project description text */
+        .project-description {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #d0d0d0;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* # Container for project tags */
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* # Individual tag styling */
+        .tag {
+            background: rgba(255, 115, 0, 0.2);
+            color: #ff7300;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid #ff7300;
+            transition: all 0.3s ease;
+        }
+
+        /* # Tag hover effect */
+        .tag:hover {
+            background: #ff7300;
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        /* # Responsive design for works section */
+        @media (max-width: 968px) {
+            .section-title {
+                font-size: 36px;
+            }
+
+            .works-container {
+                grid-template-columns: 1fr;
+            }
+
+            .project-title {
+                font-size: 24px;
+            }
+
+            .project-description {
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .section-title {
+                font-size: 30px;
+            }
+
+            .project-content {
+                padding: 20px;
+            }
+
+            .project-title {
+                font-size: 22px;
+            }
+
+            .project-image-container {
+                height: 200px;
+            }
+        }
+
+        /* # Modal overlay background */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            background-color: rgba(0, 0, 0, 0.95);
+            animation: fadeIn 0.3s ease;
+            padding: 20px 0;
+        }
+
+        /* # Modal content container */
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            margin: 2% auto;
+            padding: 0;
+            border: 2px solid #ff7300;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 1000px;
+            max-height: 95vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(255, 115, 0, 0.5);
+            animation: slideDown 0.4s ease;
+            position: relative;
+        }
+
+        /* # Custom scrollbar for modal */
+        .modal-content::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .modal-content::-webkit-scrollbar-track {
+            background: #1a1a1a;
+            border-radius: 10px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: #ff7300;
+            border-radius: 10px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb:hover {
+            background: #ff8c1a;
+        }
+
+        /* # Fade in animation for modal */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* # Slide down animation for modal content */
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* # Close button */
+        .close {
+            position: absolute;
+            right: 25px;
+            top: 15px;
+            color: #ff7300;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        /* # Close button hover effect */
+        .close:hover {
+            background-color: #ff7300;
+            color: #000;
+            transform: rotate(90deg);
+        }
+
+        /* # Modal header section */
+        .modal-header {
+            padding: 30px 40px;
+            border-bottom: 2px solid #ff7300;
+        }
+
+        /* # Modal title */
+        .modal-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ff7300;
+            text-align: center;
+            text-shadow: 0 2px 15px rgba(255, 115, 0, 0.6);
+        }
+
+        /* # Modal image container */
+        .modal-image-container {
+            width: 100%;
+            max-height: 600px;
+            overflow: hidden;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* # Modal image */
+        .modal-image {
+            width: 100%;
+            height: auto;
+            max-height: 600px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* # Modal section container */
+        .modal-section {
+            padding: 30px 40px;
+            border-bottom: 1px solid #333;
+        }
+
+        /* # Last section no border */
+        .modal-section:last-child {
+            border-bottom: none;
+            padding-bottom: 40px;
+        }
+
+        /* # Modal section title */
+        .modal-section-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #ff7300;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* # Underline for section titles */
+        .modal-section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #ff7300;
+            border-radius: 2px;
+        }
+
+        /* # Modal text paragraph */
+        .modal-text {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #d0d0d0;
+            text-align: justify;
+        }
+
+        /* # Facts grid container */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        /* # Individual fact item */
+        .fact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            background: rgba(255, 115, 0, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 115, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        /* # Fact item hover effect */
+        .fact-item:hover {
+            background: rgba(255, 115, 0, 0.2);
+            border-color: #ff7300;
+            transform: translateY(-3px);
+        }
+
+        /* # Fact icon */
+        .fact-icon {
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        /* # Fact content */
+        .fact-content strong {
+            display: block;
+            color: #ff7300;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .fact-content p {
+            color: #d0d0d0;
+            font-size: 15px;
+            margin: 0;
+        }
+
+        /* # Features list container */
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        /* # Individual feature item */
+        .feature-item {
+            background: rgba(255, 115, 0, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #ff7300;
+            transition: all 0.3s ease;
+        }
+
+        /* # Feature item hover effect */
+        .feature-item:hover {
+            background: rgba(255, 115, 0, 0.15);
+            transform: translateX(10px);
+        }
+
+        /* # Feature header */
+        .feature-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* # Feature bullet point */
+        .feature-bullet {
+            color: #ff7300;
+            font-size: 20px;
+        }
+
+        /* # Feature name */
+        .feature-name {
+            color: #ff7300;
+            font-size: 18px;
+        }
+
+        /* # Feature description */
+        .feature-description {
+            color: #d0d0d0;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0;
+            padding-left: 30px;
+        }
+
+        /* # Responsive modal for tablets */
+        @media (max-width: 968px) {
+            .modal-content {
+                width: 95%;
+                margin: 5% auto;
+            }
+
+            .modal-header {
+                padding: 25px 30px;
+            }
+
+            .modal-title {
+                font-size: 30px;
+            }
+
+            .modal-section {
+                padding: 25px 30px;
+            }
+
+            .modal-section-title {
+                font-size: 24px;
+            }
+
+            .facts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* # Responsive modal for mobile */
+        @media (max-width: 640px) {
+            .modal-content {
+                width: 100%;
+                margin: 0;
+                border-radius: 0;
+                height: 100vh;
+                overflow-y: auto;
+            }
+
+            .close {
+                right: 15px;
+                top: 10px;
+                font-size: 35px;
+            }
+
+            .modal-header {
+                padding: 20px;
+            }
+
+            .modal-title {
+                font-size: 24px;
+            }
+
+            .modal-section {
+                padding: 20px;
+            }
+
+            .modal-section-title {
+                font-size: 20px;
+            }
+
+            .modal-text {
+                font-size: 15px;
+            }
+
+            .fact-item {
+                padding: 15px;
+            }
+
+            .feature-item {
+                padding: 15px;
+            }
+
+            .modal-image-container {
+                max-height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- # Decorative background glow -->
+    <div class="glow-effect"></div>
+
+    <!-- # Top navigation bar -->
+    <nav class="navbar">
+        <ul class="nav-menu">
+            <!-- # Navigation option 1 -->
+            <li><a href="#who-am-i" class="active">Who Am I</a></li>
+            <!-- # Navigation option 2 -->
+            <li><a href="#my-works">My Works</a></li>
+            <!-- # Navigation option 3 -->
+            <li><a href="#situation">Situation Now</a></li>
+            <!-- # Navigation option 4 -->
+            <li><a href="#contact">Contact Me</a></li>
+        </ul>
+    </nav>
+
+    <!-- # Main content container -->
+    <div class="container">
+        <!-- # Hero section with photo and description -->
+        <div class="hero-section">
+            <!-- # Left side: Profile photo and name -->
+            <div class="profile-container">
+                <div class="profile-frame">
+                    <img src="/mnt/user-data/uploads/يسش.jpg" alt="Abdulslam Abdullah" class="profile-photo">
+                </div>
+                <h1 class="profile-name">Abdulslam Abdullah</h1>
+            </div>
+
+            <!-- # Right side: Description text -->
+            <div class="description-container">
+                <p class="description-text">
+                    I am a highly motivated <span class="highlight">Computer Science Foundation Year</span> student with a deep-rooted passion for <span class="highlight">technology and innovation</span>. My journey into the world of computing began with a curiosity about how software shapes our modern life, which has now evolved into a dedicated pursuit of excellence in <span class="highlight">software development</span> and <span class="highlight">problem-solving</span>. I am constantly exploring new programming languages and staying up-to-date with the latest trends in <span class="highlight">AI</span> and <span class="highlight">Cyber Security</span>.
+                </p>
+            </div>
+        </div>
+        <!-- # My Works Section -->
+        <section id="my-works" class="works-section">
+            <h2 class="section-title">My Works</h2>
+            <div class="works-container">
+                <!-- # Project Card 1: Smart Ecosystem Dashboard -->
+                <div class="project-card" onclick="openModal('modal1')" style="cursor: pointer;">
+                    <div class="project-image-container">
+                        <img src="work1.jpg" alt="Smart Ecosystem Dashboard" class="project-image">
+                        <div class="project-overlay">
+                            <span class="view-project">View Project</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Smart Ecosystem Dashboard</h3>
+                        <p class="project-description">
+                            A comprehensive <span class="highlight">Multi-Platform Interface</span> designed to bridge the gap between AI-driven software and physical hardware. This project demonstrates the integration of <span class="highlight">Cyber Security protocols</span>, <span class="highlight">Real-time Data Visualization</span>, and <span class="highlight">IoT (Internet of Things)</span> connectivity. It features a personalized AI Study Planner and a mobile application for monitoring daily energy consumption, showcasing a seamless user experience across desktop and mobile environments.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">AI Integration</span>
+                            <span class="tag">IoT</span>
+                            <span class="tag">Cyber Security</span>
+                            <span class="tag">Data Visualization</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- # Modal for Project 1 Details -->
+        <div id="modal1" class="modal">
+            <div class="modal-content">
+                <!-- # Modal close button -->
+                <span class="close" onclick="closeModal('modal1')">&times;</span>
+                
+                <!-- # Modal header with project title -->
+                <div class="modal-header">
+                    <h2 class="modal-title">Smart Ecosystem Dashboard</h2>
+                </div>
+
+                <!-- # Full project image -->
+                <div class="modal-image-container">
+                    <img src="work1.jpg" alt="Smart Ecosystem Dashboard Full View" class="modal-image">
+                </div>
+
+                <!-- # Project summary section -->
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Project Summary</h3>
+                    <p class="modal-text">
+                        A unified digital hub connecting AI software with IoT hardware. This project streamlines academic productivity and home automation through a secure, high-performance interface.
+                    </p>
+                </div>
+
+                <!-- # Quick facts section -->
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Quick Facts</h3>
+                    <div class="facts-grid">
+                        <div class="fact-item">
+                            <span class="fact-icon">⏱️</span>
+                            <div class="fact-content">
+                                <strong>Duration</strong>
+                                <p>3 Months (Research to Prototype)</p>
+                            </div>
+                        </div>
+                        <div class="fact-item">
+                            <span class="fact-icon">🛠️</span>
+                            <div class="fact-content">
+                                <strong>Role</strong>
+                                <p>Full-Stack Developer & UI Designer</p>
+                            </div>
+                        </div>
+                        <div class="fact-item">
+                            <span class="fact-icon">💻</span>
+                            <div class="fact-content">
+                                <strong>Tech Stack</strong>
+                                <p>Python, React, IoT (MQTT), and AI (TensorFlow)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- # Key features section -->
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Key Features</h3>
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <span class="feature-bullet">●</span>
+                                <strong class="feature-name">AI Planner</strong>
+                            </div>
+                            <p class="feature-description">Smart scheduling that predicts and organizes study tasks.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <span class="feature-bullet">●</span>
+                                <strong class="feature-name">IoT Sync</strong>
+                            </div>
+                            <p class="feature-description">Real-time monitoring of energy usage via hardware sensors.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <span class="feature-bullet">●</span>
+                                <strong class="feature-name">Cyber Security</strong>
+                            </div>
+                            <p class="feature-description">End-to-end encryption with Multi-Factor Authentication.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <span class="feature-bullet">●</span>
+                                <strong class="feature-name">Performance</strong>
+                            </div>
+                            <p class="feature-description">Optimized data flow with 40% less latency using WebSockets.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // # JavaScript for smooth scrolling navigation
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // # Remove active class from all links
+                document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('active'));
+                
+                // # Add active class to clicked link
+                this.classList.add('active');
+            });
+        });
+
+        // # Function to open modal
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        // # Function to close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+
+        // # Close modal when clicking outside the content
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
