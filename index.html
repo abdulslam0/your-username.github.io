@@ -105,10 +105,8 @@
             width: 300px;
             height: 300px;
             object-fit: cover;
-            object-position: center;
             border-radius: 15px;
             display: block;
-            width: 100%;
         }
 
         /* # Name text below photo */
@@ -419,6 +417,375 @@
             }
         }
 
+        /* # Education & Certifications Section */
+        .education-section {
+            margin-top: 80px;
+            padding-top: 40px;
+        }
+
+        /* # Certification card container */
+        .cert-card {
+            display: flex;
+            gap: 40px;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            border-radius: 25px;
+            padding: 40px;
+            border: 3px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            margin-bottom: 30px;
+        }
+
+        /* # Animated border gradient */
+        .cert-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 25px;
+            padding: 3px;
+            background: linear-gradient(135deg, #ff7300, #ffaa00, #ff7300);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: 0;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        /* # Gradient animation */
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* # Hover effect for cert card */
+        .cert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 60px rgba(255, 115, 0, 0.4);
+        }
+
+        /* # Left side of cert card */
+        .cert-left {
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* # Certificate image wrapper */
+        .cert-image-wrapper {
+            position: relative;
+            width: 280px;
+            height: 200px;
+        }
+
+        /* # Certificate image */
+        .cert-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid #ff7300;
+            box-shadow: 0 10px 30px rgba(255, 115, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        /* # Image hover effect */
+        .cert-card:hover .cert-image {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 115, 0, 0.5);
+        }
+
+        /* # Badge overlay on image */
+        .cert-badge {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff7300, #ffaa00);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(255, 115, 0, 0.6);
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        /* # Bounce animation for badge */
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* # Badge icon */
+        .badge-icon {
+            font-size: 30px;
+        }
+
+        /* # Right side of cert card */
+        .cert-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* # Certificate header */
+        .cert-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* # Certificate title */
+        .cert-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ff7300;
+            line-height: 1.3;
+            text-shadow: 0 2px 10px rgba(255, 115, 0, 0.4);
+        }
+
+        /* # Certificate date */
+        .cert-date {
+            font-size: 16px;
+            color: #ffaa00;
+            background: rgba(255, 115, 0, 0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid #ff7300;
+            white-space: nowrap;
+        }
+
+        /* # Certificate description */
+        .cert-description {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #d0d0d0;
+            text-align: justify;
+        }
+
+        /* # Skills container */
+        .cert-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* # Individual skill pill */
+        .skill-pill {
+            background: linear-gradient(135deg, rgba(255, 115, 0, 0.3), rgba(255, 170, 0, 0.2));
+            color: #ffaa00;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 2px solid #ff7300;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        /* # Skill pill hover effect */
+        .skill-pill:hover {
+            background: linear-gradient(135deg, #ff7300, #ffaa00);
+            color: #000;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 115, 0, 0.5);
+        }
+
+        /* # Responsive design for certifications - tablets */
+        @media (max-width: 968px) {
+            .cert-card {
+                flex-direction: column;
+                padding: 30px;
+                gap: 30px;
+            }
+
+            .cert-image-wrapper {
+                width: 100%;
+                height: 250px;
+            }
+
+            .cert-title {
+                font-size: 24px;
+            }
+
+            .cert-description {
+                font-size: 16px;
+            }
+        }
+
+        /* # Responsive design for certifications - mobile */
+        @media (max-width: 640px) {
+            .cert-card {
+                padding: 20px;
+                gap: 20px;
+            }
+
+            .cert-image-wrapper {
+                height: 200px;
+            }
+
+            .cert-title {
+                font-size: 20px;
+            }
+
+            .cert-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .cert-date {
+                font-size: 14px;
+                padding: 6px 15px;
+            }
+
+            .cert-description {
+                font-size: 15px;
+            }
+
+            .skill-pill {
+                font-size: 13px;
+                padding: 8px 16px;
+            }
+
+            .cert-badge {
+                width: 50px;
+                height: 50px;
+                top: -10px;
+                right: -10px;
+            }
+
+            .badge-icon {
+                font-size: 25px;
+            }
+        }
+
+        /* # Contact Me Section */
+        .contact-section {
+            margin-top: 80px;
+            padding: 60px 0 80px 0;
+        }
+
+        /* # Contact container */
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* # Contact intro text */
+        .contact-text {
+            font-size: 20px;
+            color: #d0d0d0;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        /* # Contact info grid */
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        /* # Individual contact item */
+        .contact-item {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            border: 2px solid #ff7300;
+            border-radius: 20px;
+            padding: 30px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+
+        /* # Contact link styling */
+        .contact-link {
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* # Contact item hover effect */
+        .contact-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 115, 0, 0.4);
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+        }
+
+        /* # Contact icon */
+        .contact-icon {
+            font-size: 40px;
+        }
+
+        /* # Contact label */
+        .contact-label {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ff7300;
+        }
+
+        /* # Contact detail text */
+        .contact-detail {
+            font-size: 14px;
+            color: #d0d0d0;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* # Hover effect for contact detail */
+        .contact-link:hover .contact-detail {
+            color: #ffaa00;
+        }
+
+        /* # Responsive contact section */
+        @media (max-width: 640px) {
+            .contact-info {
+                gap: 20px;
+            }
+
+            .contact-item {
+                min-width: 140px;
+                padding: 25px 30px;
+            }
+
+            .contact-icon {
+                font-size: 35px;
+            }
+
+            .contact-label {
+                font-size: 16px;
+            }
+
+            .contact-detail {
+                font-size: 12px;
+            }
+
+            .contact-text {
+                font-size: 17px;
+            }
+        }
+
         /* # Modal overlay background */
         .modal {
             display: none;
@@ -531,9 +898,9 @@
         /* # Modal image container */
         .modal-image-container {
             width: 100%;
-            max-height: 600px;
+            height: 500px;
             overflow: hidden;
-            background: #000;
+            background: #1a1a1a;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -542,9 +909,9 @@
         /* # Modal image */
         .modal-image {
             width: 100%;
-            height: auto;
-            max-height: 600px;
-            object-fit: contain;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
             display: block;
         }
 
@@ -712,6 +1079,10 @@
                 font-size: 24px;
             }
 
+            .modal-image-container {
+                height: 400px;
+            }
+
             .facts-grid {
                 grid-template-columns: 1fr;
             }
@@ -762,7 +1133,7 @@
             }
 
             .modal-image-container {
-                max-height: 400px;
+                height: 300px;
             }
         }
     </style>
@@ -779,7 +1150,7 @@
             <!-- # Navigation option 2 -->
             <li><a href="#my-works">My Works</a></li>
             <!-- # Navigation option 3 -->
-            <li><a href="#situation">Situation Now</a></li>
+            <li><a href="#education">Education & Certifications</a></li>
             <!-- # Navigation option 4 -->
             <li><a href="#contact">Contact Me</a></li>
         </ul>
@@ -788,11 +1159,11 @@
     <!-- # Main content container -->
     <div class="container">
         <!-- # Hero section with photo and description -->
-        <div class="hero-section">
+        <div class="hero-section" id="who-am-i">
             <!-- # Left side: Profile photo and name -->
             <div class="profile-container">
                 <div class="profile-frame">
-                    <img src="/mnt/user-data/uploads/يسش.jpg" alt="Abdulslam Abdullah" class="profile-photo">
+                    <img src="ad.jpg" alt="Abdulslam Abdullah" class="profile-photo">
                 </div>
                 <h1 class="profile-name">Abdulslam Abdullah</h1>
             </div>
@@ -827,6 +1198,111 @@
                             <span class="tag">Cyber Security</span>
                             <span class="tag">Data Visualization</span>
                         </div>
+                    </div>
+                </div>
+
+                <!-- # Project Card 2: CyberGuard AI Sentinel -->
+                <div class="project-card" onclick="openModal('modal2')" style="cursor: pointer;">
+                    <div class="project-image-container">
+                        <img src="work2.jpg" alt="CyberGuard AI Sentinel" class="project-image">
+                        <div class="project-overlay">
+                            <span class="view-project">View Project</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">CyberGuard AI Sentinel</h3>
+                        <p class="project-description">
+                            An advanced <span class="highlight">Threat Detection System</span> powered by Machine Learning. It provides <span class="highlight">real-time monitoring</span> of network traffic to identify and neutralize cyber threats before they penetrate the system.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Machine Learning</span>
+                            <span class="tag">Threat Detection</span>
+                            <span class="tag">Network Security</span>
+                            <span class="tag">AI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- # Education & Certifications Section -->
+        <section id="education" class="education-section">
+            <h2 class="section-title">Education & Certifications</h2>
+            
+            <!-- # Certification Card 1 -->
+            <div class="cert-card">
+                <div class="cert-left">
+                    <div class="cert-image-wrapper">
+                        <img src="cert.jpg" alt="Advanced Computer Science Certification" class="cert-image">
+                        <div class="cert-badge">
+                            <span class="badge-icon">🏆</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="cert-right">
+                    <div class="cert-header">
+                        <h3 class="cert-title">Advanced Computer Science Certification</h3>
+                        <span class="cert-date">October 26, 2023</span>
+                    </div>
+                    <p class="cert-description">
+                        A prestigious digital credential awarded for mastering <span class="highlight">Advanced AI Systems</span> and <span class="highlight">Cybersecurity Infrastructure</span>. This certification recognizes excellence in integrating <span class="highlight">real-time data visualization</span> with secure <span class="highlight">IoT ecosystems</span>.
+                    </p>
+                    <div class="cert-skills">
+                        <div class="skill-pill">AI Systems</div>
+                        <div class="skill-pill">Cybersecurity</div>
+                        <div class="skill-pill">Data Visualization</div>
+                        <div class="skill-pill">IoT</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- # Certification Card 2 -->
+            <div class="cert-card">
+                <div class="cert-left">
+                    <div class="cert-image-wrapper">
+                        <img src="cert2.jpg" alt="Global Cyber-Sentinel Credential" class="cert-image">
+                        <div class="cert-badge">
+                            <span class="badge-icon">🛡️</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="cert-right">
+                    <div class="cert-header">
+                        <h3 class="cert-title">Global Cyber-Sentinel Credential</h3>
+                    </div>
+                    <p class="cert-description">
+                        An elite technical certification focused on <span class="highlight">Advanced Network Defense</span> and <span class="highlight">Real-Time Threat Intelligence</span>. This badge recognizes the ability to architect secure systems and neutralize complex cyber vulnerabilities within modern digital infrastructures.
+                    </p>
+                    <div class="cert-skills">
+                        <div class="skill-pill">Network Defense</div>
+                        <div class="skill-pill">Threat Intelligence</div>
+                        <div class="skill-pill">Security Architecture</div>
+                        <div class="skill-pill">Vulnerability Analysis</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- # Contact Me Section -->
+        <section id="contact" class="contact-section">
+            <h2 class="section-title">Contact Me</h2>
+            <div class="contact-container">
+                <p class="contact-text">Get in touch with me for collaborations, opportunities, or inquiries.</p>
+                <div class="contact-info">
+                    <a href="mailto:abdulslam1110@gmail.com" class="contact-item contact-link">
+                        <span class="contact-icon">📧</span>
+                        <span class="contact-label">Email</span>
+                        <span class="contact-detail">abdulslam1110@gmail.com</span>
+                    </a>
+                    <a href="tel:+966508853829" class="contact-item contact-link">
+                        <span class="contact-icon">📱</span>
+                        <span class="contact-label">Phone</span>
+                        <span class="contact-detail">+966 50 885 3829</span>
+                    </a>
+                    <div class="contact-item">
+                        <span class="contact-icon">💼</span>
+                        <span class="contact-label">LinkedIn</span>
+                        <span class="contact-detail">Available Soon</span>
                     </div>
                 </div>
             </div>
@@ -920,6 +1396,95 @@
                 </div>
             </div>
         </div>
+
+        <!-- # Modal for Project 2 Details -->
+        <div id="modal2" class="modal">
+            <div class="modal-content">
+                <!-- # Modal close button -->
+                <span class="close" onclick="closeModal('modal2')">&times;</span>
+                
+                <!-- # Modal header with project title -->
+                <div class="modal-header">
+                    <h2 class="modal-title">CyberGuard AI Sentinel</h2>
+                </div>
+
+                <!-- # Full project image -->
+                <div class="modal-image-container">
+                    <img src="work2.jpg" alt="CyberGuard AI Sentinel Full View" class="modal-image">
+                </div>
+
+                <!-- # Project summary section -->
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Project Summary</h3>
+                    <p class="modal-text">
+                        A sophisticated cybersecurity solution that uses Artificial Intelligence to analyze patterns and detect anomalies in network behavior. It acts as a proactive digital shield for enterprise-level infrastructures.
+                    </p>
+                </div>
+
+                <!-- # Quick facts section -->
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Quick Facts</h3>
+                    <div class="facts-grid">
+                        <div class="fact-item">
+                            <span class="fact-icon">⏱️</span>
+                            <div class="fact-content">
+                                <strong>Duration</strong>
+                                <p>4 Months (Development & Neural Network Training)</p>
+                            </div>
+                        </div>
+                        <div class="fact-item">
+                            <span class="fact-icon">🛠️</span>
+                            <div class="fact-content">
+                                <strong>Role</strong>
+                                <p>Backend Developer & Security Analyst</p>
+                            </div>
+                        </div>
+                        <div class="fact-item">
+                            <span class="fact-icon">💻</span>
+                            <div class="fact-content">
+                                <strong>Tech Stack</strong>
+                                <p>Python, TensorFlow, Linux (Kali), and Wireshark Integration</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- # Key features section -->
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Key Features</h3>
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <span class="feature-bullet">●</span>
+                                <strong class="feature-name">Intrusion Detection</strong>
+                            </div>
+                            <p class="feature-description">Uses Deep Learning to identify malware and phishing attempts in milliseconds.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <span class="feature-bullet">●</span>
+                                <strong class="feature-name">Automated Response</strong>
+                            </div>
+                            <p class="feature-description">Instantly isolates infected nodes to prevent lateral movement of threats.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <span class="feature-bullet">●</span>
+                                <strong class="feature-name">Vulnerability Scanning</strong>
+                            </div>
+                            <p class="feature-description">Periodically checks system weaknesses and provides detailed security reports.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <span class="feature-bullet">●</span>
+                                <strong class="feature-name">Traffic Analysis</strong>
+                            </div>
+                            <p class="feature-description">Visualizes data flow with advanced dashboards to track global IP origins.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -933,6 +1498,43 @@
                 
                 // # Add active class to clicked link
                 this.classList.add('active');
+                
+                // # Get the target section ID from href
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                
+                // # Scroll to the target section smoothly
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // # Highlight active section on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section, .hero-section');
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.pageYOffset >= sectionTop - 100) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            // # Update active link based on scroll position
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentSection) {
+                    link.classList.add('active');
+                }
             });
         });
 
